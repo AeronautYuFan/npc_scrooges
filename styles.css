@@ -1,0 +1,174 @@
+:root {
+    color-scheme: dark;
+    --color-background: #101923;
+    --color-panel: #1c2834;
+    --color-text: #f5ead5;
+    --color-muted: #c5cbd1;
+    --color-accent: #e8c98e;
+    --color-accent-button: #c99e5a;
+    --color-accent-hover: #e0b873;
+    --color-button-text: #18212a;
+    --color-border: #b99a67;
+    --color-input-border: #8e9ba8;
+    --currency-aura: #f0abfc;
+    --currency-nvidia-stock: #a3e635;
+    --currency-gong-cha: #f9a8d4;
+    --currency-fico: #60a5fa;
+    --currency-nuclear: #fb7185;
+    --currency-reels: #facc15;
+    --currency-robux: #c4b5fd;
+    font-family: Georgia, "Times New Roman", serif;
+    background: var(--color-background);
+    color: var(--color-text);
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    background: var(--color-background);
+    color: var(--color-text);
+    text-align: center;
+}
+
+main {
+    box-sizing: border-box;
+    width: min(90vw, 42rem);
+    padding: 3rem;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-panel);
+    box-shadow: 0 18px 55px #0008;
+}
+
+h1, h2, label {
+    color: var(--color-accent);
+}
+
+h1 {
+    margin-bottom: 0.5rem;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+}
+
+p {
+    color: var(--color-muted);
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+form {
+    display: grid;
+    gap: 0.75rem;
+    width: min(100%, 22rem);
+    margin: 2rem auto 0;
+    text-align: left;
+}
+
+form[hidden], #ready-panel[hidden] {
+    display: none;
+}
+
+input, button, .button {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: 6px;
+    font: inherit;
+}
+
+input {
+    border: 1px solid var(--color-input-border);
+    background: var(--color-background);
+    color: var(--color-text);
+}
+
+button, .button {
+    border: 0;
+    background: var(--color-accent-button);
+    color: var(--color-button-text);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover, .button:hover {
+    background: var(--color-accent-hover);
+}
+
+.choice-options {
+    display: grid;
+    gap: 0.75rem;
+    margin: 2rem 0;
+}
+
+.choice-option {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-background);
+    color: var(--color-text);
+    font-weight: normal;
+    text-align: left;
+    cursor: default;
+}
+
+.choice-option:hover {
+    background: var(--color-background);
+}
+
+.choice-title {
+    color: var(--color-accent);
+    font-weight: bold;
+}
+
+.choice-rewards {
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.currency-aura {
+    color: var(--currency-aura);
+}
+
+.currency-nvidia-stock {
+    color: var(--currency-nvidia-stock);
+}
+
+.currency-gong-cha {
+    color: var(--currency-gong-cha);
+}
+
+.currency-fico {
+    color: var(--currency-fico);
+}
+
+.currency-nuclear {
+    color: var(--currency-nuclear);
+}
+
+.currency-reels {
+    color: var(--currency-reels);
+}
+
+.currency-robux {
+    color: var(--currency-robux);
+}
+
+#ready-panel {
+    margin-top: 2rem;
+}
+
+.button {
+    display: inline-block;
+    width: auto;
+    margin-top: 1rem;
+    padding: 1rem 2.5rem;
+    border-radius: 8px;
+    font-size: 1.3rem;
+    text-decoration: none;
+}
+
+a {
+    color: var(--color-accent);
+}

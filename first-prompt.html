@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>First Day of School</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+    <h1>Life at Georgetown begins</h1>
+    <section aria-labelledby="prompt-heading">
+        <p>It's your first week of school, and you're checking out clubs at the CAB fair because you want to meet some friends and join a community. Suspecting innocence and vulnerability, Rosabel corners you in Red Square and makes you follow her to Table 24601 — the No Pressure Creatives table. She explains that there are many ways to get involved. How will you get involved in NPC?</p>
+    </section>
+    <div class="choice-options" role="group" aria-label="Ways to get involved in NPC">
+        <button class="choice-option" type="button">
+            <span class="choice-title">Audition for cast</span>
+            <span class="choice-rewards"><span class="currency-aura">+100 Aura</span>, <span class="currency-nvidia-stock">+100 NVIDIA Stock</span></span>
+        </button>
+        <button class="choice-option" type="button">
+            <span class="choice-title">Join prod staff</span>
+            <span class="choice-rewards"><span class="currency-nvidia-stock">+100 NVIDIA Stock</span>, <span class="currency-gong-cha">+100 Gong Cha Reward Points</span></span>
+        </button>
+        <button class="choice-option" type="button">
+            <span class="choice-title">Audition for band</span>
+            <span class="choice-rewards"><span class="currency-fico">+100 FICO credit score</span>, <span class="currency-nuclear">+100 Nuclear Weapons</span></span>
+        </button>
+        <button class="choice-option" type="button">
+            <span class="choice-title">Join the admin team</span>
+            <span class="choice-rewards"><span class="currency-reels">+100 Reels Scrolled</span>, <span class="currency-robux">+100 Robux</span></span>
+        </button>
+    </div>
+    <a href="index.html">Return to the beginning</a>
+</main>
+<script>
+    const savedPlayer = sessionStorage.getItem("player");
+
+    if (!savedPlayer) {
+        window.location.replace("index.html");
+    }
+</script>
+</body>
+</html>

@@ -3,39 +3,54 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Hello, world!</title>
-    <style>
-        body {
-            min-height: 100vh;
-            margin: 0;
-            display: grid;
-            place-items: center;
-            background: #101923;
-            color: #f5ead5;
-            font-family: Georgia, "Times New Roman", serif;
-            text-align: center;
-        }
-
-        main {
-            padding: 3rem;
-        }
-
-        h1 {
-            margin-bottom: 0.5rem;
-            color: #e8c98e;
-            font-size: clamp(2.5rem, 8vw, 5rem);
-        }
-
-        p {
-            color: #c5cbd1;
-            font-size: 1.2rem;
-        }
-    </style>
+    <title>Welcome, traveler</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <main>
-    <h1>Hello, world!</h1>
-    <p>Welcome to your little corner of the internet.</p>
+    <h1>Welcome to the NPC dating adventure</h1>
+    <p>To begin, please enter your name.</p>
+    <form id="username-form">
+        <label for="username">Please use your real name. If you don't, Yu Fan will ban you and you will need to restart.</label>
+        <input id="username" name="username" type="text" maxlength="30" autocomplete="nickname" required>
+        <button type="submit">Continue</button>
+    </form>
+    <section id="ready-panel" aria-live="polite" hidden>
+        <h2>Are you ready?</h2>
+        <p id="ready-message"></p>
+        <a class="button" href="first-prompt.html">Get Started</a>
+    </section>
 </main>
+<script>
+    const player = {
+        username: ""
+    };
+
+    const form = document.querySelector("#username-form");
+    const usernameInput = document.querySelector("#username");
+    const readyPanel = document.querySelector("#ready-panel");
+    const readyMessage = document.querySelector("#ready-message");
+
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        player.username = usernameInput.value.trim();
+
+        if (!player.username) {
+            usernameInput.setCustomValidity("Please enter a username.");
+            usernameInput.reportValidity();
+            return;
+        }
+
+        usernameInput.setCustomValidity("");
+        sessionStorage.setItem("player", JSON.stringify(player));
+        readyMessage.textContent = `Hello, ${player.username}.`;
+        form.hidden = true;
+        readyPanel.hidden = false;
+    });
+
+    usernameInput.addEventListener("input", () => {
+        usernameInput.setCustomValidity("");
+    });
+</script>
 </body>
 </html>
