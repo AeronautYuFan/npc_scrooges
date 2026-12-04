@@ -3,13 +3,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Welcome, traveler</title>
+    <title>An NPC Adventure</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <main>
     <h1>Welcome to the NPC dating adventure</h1>
-    <p>To begin, please enter your name.</p>
+    <p id="name-prompt">To begin, please enter your name.</p>
     <form id="username-form">
         <label for="username">Please use your real name. If you don't, Yu Fan will ban you and you will need to restart.</label>
         <input id="username" name="username" type="text" maxlength="30" autocomplete="nickname" required>
@@ -24,7 +24,7 @@
             <li class="currency-gong-cha">Gong Cha Reward Points - Shiva</li>
             <li class="currency-fico">FICO credit score - Yu Fan</li>
             <li class="currency-nuclear">Nuclear Weapons - Yash</li>
-            <li class="currency-reels">Reels Scrolled - Dhruv</li>
+            <li class="currency-reels">Reels Watched - Dhruv</li>
             <li class="currency-robux">Robux - Josie</li>
         </ul>
         <a class="button" href="first-prompt.html">Get Started</a>
@@ -32,11 +32,21 @@
 </main>
 <script>
     const player = {
-        username: ""
+        username: "",
+        currencies: {
+            aura: 0,
+            nvidiaStock: 0,
+            gongChaRewardPoints: 0,
+            ficoCreditScore: 0,
+            nuclearWeapons: 0,
+            reelsScrolled: 0,
+            robux: 0
+        }
     };
 
     const form = document.querySelector("#username-form");
     const usernameInput = document.querySelector("#username");
+    const namePrompt = document.querySelector("#name-prompt");
     const readyPanel = document.querySelector("#ready-panel");
     const readyMessage = document.querySelector("#ready-message");
 
@@ -53,6 +63,7 @@
         usernameInput.setCustomValidity("");
         sessionStorage.setItem("player", JSON.stringify(player));
         readyMessage.textContent = `Hello, ${player.username}.`;
+        namePrompt.hidden = true;
         form.hidden = true;
         readyPanel.hidden = false;
     });

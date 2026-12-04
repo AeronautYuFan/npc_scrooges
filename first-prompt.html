@@ -8,35 +8,272 @@
 </head>
 <body>
 <main>
-    <h1>Life at Georgetown begins</h1>
-    <section aria-labelledby="prompt-heading">
-        <p>It's your first week of school, and you're checking out clubs at the CAB fair because you want to meet some friends and join a community. Suspecting innocence and vulnerability, Rosabel corners you in Red Square and makes you follow her to Table 24601 — the No Pressure Creatives table. She explains that there are many ways to get involved. How will you get involved in NPC?</p>
+    <h1 id="story-title">Life at Georgetown begins</h1>
+    <section aria-label="Story prompt">
+        <p id="prompt-text">It's your first week of school, and you're checking out clubs at the CAB fair because you want to meet some friends and join a community. Suspecting innocence and vulnerability, Rosabel corners you in Red Square and makes you follow her to Table 24601 — the No Pressure Creatives table. She explains that there are many ways to get involved. How will you get involved in NPC?</p>
     </section>
-    <div class="choice-options" role="group" aria-label="Ways to get involved in NPC">
-        <button class="choice-option" type="button">
+    <div id="choice-options" class="choice-options" role="group" aria-label="Ways to get involved in NPC">
+        <button class="choice-option" type="button" data-branch="cast">
             <span class="choice-title">Audition for cast</span>
-            <span class="choice-rewards"><span class="currency-aura">+100 Aura</span>, <span class="currency-nvidia-stock">+100 NVIDIA Stock</span></span>
+            <span class="choice-rewards"><span class="currency-aura" data-currency="aura" data-amount="100">+100 Aura</span>, <span class="currency-nvidia-stock" data-currency="nvidiaStock" data-amount="100">+100 NVIDIA Stock</span></span>
         </button>
-        <button class="choice-option" type="button">
+        <button class="choice-option" type="button" data-branch="production-staff">
             <span class="choice-title">Join prod staff</span>
-            <span class="choice-rewards"><span class="currency-nvidia-stock">+100 NVIDIA Stock</span>, <span class="currency-gong-cha">+100 Gong Cha Reward Points</span></span>
+            <span class="choice-rewards"><span class="currency-nvidia-stock" data-currency="nvidiaStock" data-amount="100">+100 NVIDIA Stock</span>, <span class="currency-gong-cha" data-currency="gongChaRewardPoints" data-amount="100">+100 Gong Cha Reward Points</span></span>
         </button>
-        <button class="choice-option" type="button">
+        <button class="choice-option" type="button" data-branch="band">
             <span class="choice-title">Audition for band</span>
-            <span class="choice-rewards"><span class="currency-fico">+100 FICO credit score</span>, <span class="currency-nuclear">+100 Nuclear Weapons</span></span>
+            <span class="choice-rewards"><span class="currency-fico" data-currency="ficoCreditScore" data-amount="100">+100 FICO credit score</span>, <span class="currency-nuclear" data-currency="nuclearWeapons" data-amount="100">+100 Nuclear Weapons</span></span>
         </button>
-        <button class="choice-option" type="button">
+        <button class="choice-option" type="button" data-branch="admin">
             <span class="choice-title">Join the admin team</span>
-            <span class="choice-rewards"><span class="currency-reels">+100 Reels Scrolled</span>, <span class="currency-robux">+100 Robux</span></span>
+            <span class="choice-rewards"><span class="currency-reels" data-currency="reelsScrolled" data-amount="100">+100 Reels Watched</span>, <span class="currency-robux" data-currency="robux" data-amount="100">+100 Robux</span></span>
         </button>
     </div>
-    <a href="index.html">Return to the beginning</a>
+    <section id="currency-display" aria-labelledby="currency-heading" aria-live="polite">
+        <h2 id="currency-heading">Your Standing</h2>
+        <ul class="currency-balances">
+            <li class="currency-aura">Aura <span data-currency-balance="aura">0</span></li>
+            <li class="currency-nvidia-stock">NVIDIA Stock <span data-currency-balance="nvidiaStock">0</span></li>
+            <li class="currency-gong-cha">Gong Cha Reward Points <span data-currency-balance="gongChaRewardPoints">0</span></li>
+            <li class="currency-fico">FICO credit score <span data-currency-balance="ficoCreditScore">0</span></li>
+            <li class="currency-nuclear">Nuclear Weapons <span data-currency-balance="nuclearWeapons">0</span></li>
+            <li class="currency-reels">Reels Watched <span data-currency-balance="reelsScrolled">0</span></li>
+            <li class="currency-robux">Robux <span data-currency-balance="robux">0</span></li>
+        </ul>
+    </section>
+    <a href="index.html">Restart</a>
 </main>
 <script>
     const savedPlayer = sessionStorage.getItem("player");
 
     if (!savedPlayer) {
         window.location.replace("index.html");
+    } else {
+        const player = JSON.parse(savedPlayer);
+        const currencyDefaults = {
+            aura: 0,
+            nvidiaStock: 0,
+            gongChaRewardPoints: 0,
+            ficoCreditScore: 0,
+            nuclearWeapons: 0,
+            reelsScrolled: 0,
+            robux: 0
+        };
+        player.currencies = { ...currencyDefaults, ...(player.currencies || {}) };
+
+        const bandResponses = [
+            {
+                text: "Say both of them suck and jazz is where it's at",
+                reward: "+100 Gong Cha Reward Points",
+                currencyClass: "currency-gong-cha",
+                currencyKey: "gongChaRewardPoints"
+            },
+            {
+                text: "Start talking about Punjabi music and bhangra",
+                reward: "+100 NVIDIA Stock",
+                currencyClass: "currency-nvidia-stock",
+                currencyKey: "nvidiaStock"
+            },
+            {
+                text: "“Hans Zimmer. Pirates of the Caribbean is so peak!”",
+                reward: "+100 FICO credit score",
+                currencyClass: "currency-fico",
+                currencyKey: "ficoCreditScore"
+            },
+            {
+                text: "“John Williams! Everything related to Star Wars is a certified hood classic.”",
+                reward: "+100 Nuclear Weapons",
+                currencyClass: "currency-nuclear",
+                currencyKey: "nuclearWeapons"
+            }
+        ];
+
+        const castResponses = [
+            {
+                text: "Double it and give it to the next person (Shlok)",
+                reward: "+100 Aura",
+                currencyClass: "currency-aura",
+                currencyKey: "aura"
+            },
+            {
+                text: "Do the push ups like a good boy",
+                reward: "+100 NVIDIA Stock",
+                currencyClass: "currency-nvidia-stock",
+                currencyKey: "nvidiaStock"
+            },
+            {
+                text: "Lay down in a fetal position and take a nap. This too shall pass.",
+                reward: "+100 Nuclear Weapons",
+                currencyClass: "currency-nuclear",
+                currencyKey: "nuclearWeapons"
+            },
+            {
+                text: "Tell Nidhi she needs to assert her dominance as the new Director and that Ashwath is being misogynistic",
+                reward: "+100 Robux",
+                currencyClass: "currency-robux",
+                currencyKey: "robux"
+            }
+        ];
+
+        const productionStaffResponses = [
+            {
+                text: "Flirt with the cashier (Shlok joins u)",
+                reward: "+100 Aura",
+                currencyClass: "currency-aura",
+                currencyKey: "aura"
+            },
+            {
+                text: "Switch the aux to Bollywood music",
+                reward: "+100 FICO credit score",
+                currencyClass: "currency-fico",
+                currencyKey: "ficoCreditScore"
+            },
+            {
+                text: "Peer pressure Yu Fan into pulling into the shop",
+                reward: "+100 Reels Watched",
+                currencyClass: "currency-reels",
+                currencyKey: "reelsScrolled"
+            },
+            {
+                text: "Ignore them. Pull out your phone and edit Josie's Constitutional Law paper which she sent to you for feedback",
+                reward: "+100 Robux",
+                currencyClass: "currency-robux",
+                currencyKey: "robux"
+            }
+        ];
+
+        const adminResponses = [
+            {
+                text: "“Hell nah I ain’t doing that on god, make Shlok do it”",
+                reward: "+100 Aura",
+                currencyClass: "currency-aura",
+                currencyKey: "aura"
+            },
+            {
+                text: "Ask to wear a Batman mask in the reel",
+                reward: "+100 Gong Cha Reward Points",
+                currencyClass: "currency-gong-cha",
+                currencyKey: "gongChaRewardPoints"
+            },
+            {
+                text: "Slap Anish in the face",
+                reward: "+100 FICO credit score",
+                currencyClass: "currency-fico",
+                currencyKey: "ficoCreditScore"
+            },
+            {
+                text: "Start crying and run outside the building. You find Dhruv sitting calmly and get stoned together",
+                reward: "+100 Reels Watched",
+                currencyClass: "currency-reels",
+                currencyKey: "reelsScrolled"
+            }
+        ];
+
+        const promptText = document.querySelector("#prompt-text");
+        const storyTitle = document.querySelector("#story-title");
+        const choiceOptions = document.querySelector("#choice-options");
+
+        function updateCurrencyDisplay() {
+            document.querySelectorAll("[data-currency-balance]").forEach((balance) => {
+                const currencyKey = balance.dataset.currencyBalance;
+                balance.textContent = player.currencies[currencyKey];
+            });
+        }
+
+        function makeChoiceButton(response) {
+            const button = document.createElement("button");
+            button.className = "choice-option";
+            button.type = "button";
+
+            const title = document.createElement("span");
+            title.className = "choice-title";
+            title.textContent = response.text;
+
+            const rewards = document.createElement("span");
+            rewards.className = "choice-rewards";
+            const reward = document.createElement("span");
+            reward.className = response.currencyClass;
+            reward.dataset.currency = response.currencyKey;
+            reward.dataset.amount = "100";
+            reward.textContent = response.reward;
+            rewards.append(reward);
+
+            button.append(title, rewards);
+            return button;
+        }
+
+        function showScenario(title, prompt, label, responses) {
+            storyTitle.textContent = title;
+            promptText.textContent = prompt;
+            choiceOptions.setAttribute("aria-label", label);
+            choiceOptions.replaceChildren(...responses.map(makeChoiceButton));
+        }
+
+        function showBandScenario() {
+            showScenario(
+                "You auditioned for band",
+                "At the first band rehearsal, Yu Fan and Yash are debating over whether Hans Zimmer or John Williams is the better composer and ask for your opinion. What do you say?",
+                "Responses at the first band rehearsal",
+                bandResponses
+            );
+        }
+
+        function showCastScenario() {
+            showScenario(
+                "You auditioned for cast",
+                "Ashwath is making you do pushups for not knowing your lines, even though Nidhi is the director now and not him. What do you do?",
+                "Responses to Ashwath making you do pushups",
+                castResponses
+            );
+        }
+
+        function showProductionStaffScenario() {
+            showScenario(
+                "You joined production staff",
+                "You're on the way to Home Depot to get wood for the sets. Dhruv spots a legalized FENTENYL shop and is yelling at the driver, Yu Fan, to go to the store. They're starting to argue. What do you do?",
+                "Responses on the way to Home Depot",
+                productionStaffResponses
+            );
+        }
+
+        function showAdminScenario() {
+            showScenario(
+                "You joined the admin team",
+                "Celise and Anish force you to be a part of a new reel they’re making. It’s incredibly embarrassing, as all the NPC reels always are. They say you have no choice. What do you do?",
+                "Responses to being forced into a reel",
+                adminResponses
+            );
+        }
+
+        choiceOptions.addEventListener("click", (event) => {
+            const button = event.target.closest("button.choice-option");
+            if (!button || button.disabled) {
+                return;
+            }
+
+            button.querySelectorAll("[data-currency][data-amount]").forEach((reward) => {
+                const currencyKey = reward.dataset.currency;
+                player.currencies[currencyKey] += Number(reward.dataset.amount);
+            });
+            sessionStorage.setItem("player", JSON.stringify(player));
+            updateCurrencyDisplay();
+            choiceOptions.querySelectorAll("button.choice-option").forEach((option) => {
+                option.disabled = true;
+            });
+
+            if (button.dataset.branch === "band") {
+                showBandScenario();
+            } else if (button.dataset.branch === "cast") {
+                showCastScenario();
+            } else if (button.dataset.branch === "production-staff") {
+                showProductionStaffScenario();
+            } else if (button.dataset.branch === "admin") {
+                showAdminScenario();
+            }
+        });
+
+        updateCurrencyDisplay();
     }
 </script>
 </body>
