@@ -61,6 +61,16 @@
             robux: 0
         };
         player.currencies = { ...currencyDefaults, ...(player.currencies || {}) };
+        player.currentQuestionCode = player.currentQuestionCode || "";
+        const startCodeByCurrency = {
+            aura: "SP1",
+            gongChaRewardPoints: "RA1",
+            nvidiaStock: "AS1",
+            ficoCreditScore: "YM1",
+            nuclearWeapons: "AG1",
+            reelsScrolled: "DH1",
+            robux: "JO1"
+        };
 
         const bandResponses = [
             {
@@ -270,6 +280,15 @@
                 showProductionStaffScenario();
             } else if (button.dataset.branch === "admin") {
                 showAdminScenario();
+            } else {
+                const reward = button.querySelector("[data-currency]");
+                const nextQuestionCode = startCodeByCurrency[reward.dataset.currency];
+                if (!nextQuestionCode) {
+                    throw new Error(`No starting question is mapped for currency: ${reward.dataset.currency}`);
+                }
+                player.currentQuestionCode = nextQuestionCode;
+                sessionStorage.setItem("player", JSON.stringify(player));
+                window.location.href = "question.html";
             }
         });
 

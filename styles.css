@@ -125,6 +125,18 @@ button:hover, .button:hover {
     background: var(--color-panel);
 }
 
+.choice-option[data-response-key] {
+    cursor: pointer;
+}
+
+.choice-option[data-response-key]:hover {
+    background: var(--color-panel);
+}
+
+.choice-option:disabled {
+    cursor: default;
+}
+
 .choice-title {
     color: var(--color-accent);
     font-weight: bold;
