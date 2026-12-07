@@ -8,9 +8,26 @@
 </head>
 <body>
 <main>
-    <h1>End Screen</h1>
-    <p>This is the end screen placeholder.</p>
+    <h1>Final Scenario</h1>
+    <p>The year has gotten more and more insane, and the senior advisors have gotten together to decide on the best course of action. Drastic measures will have to be taken to save the club, given the increasing influence of the cartel. The senior advisors have decided there is only one thing they can do:</p>
+    <img id="final-image" class="final-image" src="image.png" alt="Final scenario">
+    <p id="image-error" class="image-error" role="status" hidden>error: image not found</p>
+    <p>(The image may or may not be a placeholder.) Thank you for playing!</p>
     <a class="button" href="index.html">Restart</a>
 </main>
+<script>
+    const finalImage = document.querySelector("#final-image");
+    const imageError = document.querySelector("#image-error");
+
+    const showImageError = () => {
+        finalImage.hidden = true;
+        imageError.hidden = false;
+    };
+
+    finalImage.addEventListener("error", showImageError);
+    if (finalImage.complete && finalImage.naturalWidth === 0) {
+        showImageError();
+    }
+</script>
 </body>
 </html>
